@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Histology MCQ-CVS & Lymphatic System</title>
+
+<style>
+    body {
+        font-family: 'Segoe UI', Arial, sans-serif;
+        background:#f0f2f5;
+        margin:0;
+        padding:15px;
+    }
+    .container {
+        max-width: 600px;
+        margin: auto;
+        text-align:center;
+    }
+    h1 {
+        color:#1e3a8a;
+        font-size:22px;
+        margin-bottom:15px;
+    }
+    .set-nav {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        margin-bottom: 20px;
+    }
+    .set-btn {
+        padding: 8px 15px;
+        border: 2px solid #1e3a8a;
+        background: white;
+        color: #1e3a8a;
+        border-radius: 20px;
+        cursor: pointer;
+        font-weight: bold;
+    }
+    .set-btn.active {
+        background: #1e3a8a;
+        color: white;
+    }
+    .timer-box {
+        background:#ffffff;
+        border-bottom:3px solid #1e3a8a;
+        padding:10px;
+        margin-bottom:15px;
+        font-weight:bold;
+        border-radius:8px;
+        font-size:16px;
+        display: none;
+    }
+    .question-box {
+        background:white;
+        padding:20px;
+        border-radius:12px;
+        box-shadow:0 4px 10px rgba(0,0,0,0.1);
+        text-align:left;
+        display: none;
+    }
+    #question-text {
+        color:#1e3a8a;
+        font-size:18px;
+        font-weight:bold;
+        margin-bottom:20px;
+    }
+    .option-btn {
+        display:block;
+        width:100%;
+        padding:12px;
+        margin:10px 0;
+        border:1px solid #ddd;
+        border-radius:8px;
+        background:#f9f9f9;
+        text-align:left;
+        cursor:pointer;
+        font-size:15px;
+        transition: 0.2s;
+    }
+    .option-btn:hover:not(:disabled) { background:#edf2ff; }
+    .correct { background:#dcfce7 !important; border-color:#22c55e !important; color:#166534; font-weight:bold; }
+    .wrong { background:#fee2e2 !important; border-color:#ef4444 !important; color:#991b1b; }
+    
+    .nav-btns {
+        margin-top:20px;
+        display:none;
+        justify-content:space-between;
+    }
+    .nav-btns button {
+        padding:10px 25px;
+        border:none;
+        border-radius:8px;
+        background:#1e3a8a;
+        color:white;
+        cursor:pointer;
+        font-weight:bold;
+    }
+    .nav-btns button:disabled { background:#ccc; }
+    
+    #results-box {
+        background:white;
+        padding:30px;
+        border-radius:12px;
+        display:none;
+        box-shadow:0 4px 10px rgba(0,0,0,0.1);
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Histology  MCQ-CVS & Lymphatic System</h1>
+    <h2>Frist and Thrid lectures</h2>
+    
+    
+    <div class="set-nav" id="set-selector">
+        <button class="set-btn" onclick="initQuiz('cvs')">Cardiovascular</button>
+        <button class="set-btn" onclick="initQuiz('lymph')">Lymphatic System</button>
+    </div>
+
+    <div class="timer-box" id="timer">Time Left: 00:00</div>
+
+    <div class="question-box" id="quiz-box">
+        <div id="q-num" style="font-size:12px; color:#666; margin-bottom:5px;"></div>
+        <div id="question-text"></div>
+        <div id="options-box"></div>
+    </div>
+
+    <div class="nav-btns">
+        <button id="prev" disabled>Previous</button>
+        <button id="next" disabled>Next</button>
+        <button id="finish" style="background:#dc2626; display:none;">Finish Quiz</button>
+    </div>
+
+    <div id="results-box">
+        <h2 style="color:#1e3a8a;">Quiz Completed!</h2>
+        <p id="score" style="font-size:24px; font-weight:bold;"></p>
+        <p id="time-used"></p>
+        <button onclick="location.reload()" style="padding:10px 20px; background:#1e3a8a; color:white; border:none; border-radius:8px; cursor:pointer;">Try Another Set</button>
+    </div>
+</div>
+
+<script>
+const quizData = {
+    cvs: [
+        { q: "What is the threshold diameter for microvasculature?", options: ["50 microns", "100 microns", "200 microns", "500 microns"], answer: "100 microns" },
+        { q: "Which layer consists of simple squamous endothelium?", options: ["Tunica media", "Tunica externa", "Tunica intima", "Adventitia"], answer: "Tunica intima" },
+        { q: "Elastic arteries are primarily classified as:", options: ["Resistance vessels", "Exchange vessels", "Capacitance vessels", "Conducting vessels"], answer: "Conducting vessels" },
+        { q: "Which vessel is known as the 'resistance vessel'?", options: ["Elastic artery", "Arteriole", "Capillary", "Vein"], answer: "Arteriole" },
+        { q: "Vasa vasorum are typically found in which layer?", options: ["Tunica intima", "Tunica media", "Tunica externa", "Endothelium"], answer: "Tunica externa" },
+        { q: "What type of capillary forms the blood-brain barrier?", options: ["Fenestrated", "Continuous", "Sinusoidal", "Discontinuous"], answer: "Continuous" },
+        { q: "Where are fenestrated capillaries most likely found?", options: ["Skeletal muscle", "Lungs", "Kidney glomeruli", "Brain"], answer: "Kidney glomeruli" },
+        { q: "The venous system holds what percentage of total blood volume?", options: ["20%", "50%", "70%", "90%"], answer: "70%" },
+        { q: "Which heart layer is analogous to the tunica media?", options: ["Endocardium", "Myocardium", "Epicardium", "Pericardium"], answer: "Myocardium" },
+        { q: "The primary pacemaker of the heart is the:", options: ["AV node", "Bundle of His", "SA node", "Purkinje fibers"], answer: "SA node" },
+        { q: "Gap junctions in intercalated discs provide:", options: ["Physical adhesion", "Electrical coupling", "Nutrient storage", "Stem cell niche"], answer: "Electrical coupling" },
+        { q: "Which valve layer acts as a shock absorber?", options: ["Fibrosa", "Spongiosa", "Ventricularis", "Atrialis"], answer: "Spongiosa" },
+        { q: "Sinusoids are characterized by:", options: ["Tight junctions", "Small pores", "Large gaps/discontinuous basement membrane", "Thick elastic layer"], answer: "Large gaps/discontinuous basement membrane" },
+        { q: "Postcapillary venules are primary sites for:", options: ["Gas exchange", "Leukocyte emigration", "Blood pressure regulation", "Hormone production"], answer: "Leukocyte emigration" },
+        { q: "Muscular arteries are primarily involved in:", options: ["Dampening pressure", "Distributing blood flow", "Filtering blood", "Storing oxygen"], answer: "Distributing blood flow" },
+        { q: "Purkinje fibers are located in the:", options: ["Epicardium", "Myocardium", "Subendocardial layer", "Subepicardial layer"], answer: "Subendocardial layer" },
+        { q: "The cardiac fibrous skeleton provides:", options: ["Calcium storage", "Electrical insulation", "Hormone release", "Fat storage"], answer: "Electrical insulation" },
+        { q: "Arteriovenous anastomoses are vital for:", options: ["Digestion", "Thermoregulation", "Vision", "Bone growth"], answer: "Thermoregulation" },
+        { q: "Veins differ from arteries by having:", options: ["Thicker media", "Narrower lumen", "Valves and larger lumen", "More elastic fibers"], answer: "Valves and larger lumen" },
+        { q: "Continuous capillaries possess:", options: ["Large openings", "Fenestrations", "Tight junctions", "No basal lamina"], answer: "Tight junctions" }
+    ],
+    lymph: [
+        { q: "Which immunity is rapid and non-specific?", options: ["Adaptive", "Innate", "Cell-mediated", "Humoral"], answer: "Innate" },
+        { q: "Which cell produces large amounts of antibodies?", options: ["T-lymphocyte", "NK cell", "Plasma cell", "Dendritic cell"], answer: "Plasma cell" },
+        { q: "Hassall's corpuscles are a feature of the:", options: ["Spleen", "Lymph node", "Thymus medulla", "Palatine tonsil"], answer: "Thymus medulla" },
+        { q: "The process of the thymus being replaced by fat is:", options: ["Atrophy", "Involution", "Necrosis", "Hypertrophy"], answer: "Involution" },
+        { q: "Peyer's patches are aggregates located in the:", options: ["Stomach", "Duodenum", "Ileum", "Colon"], answer: "Ileum" },
+        { q: "Secondary lymphoid organs are sites where:", options: ["Lymphocytes are produced", "Immune responses are initiated", "Red cells are made", "Bile is stored"], answer: "Immune responses are initiated" },
+        { q: "The 'adenoids' refers to enlarged:", options: ["Palatine tonsils", "Lingual tonsils", "Pharyngeal tonsils", "Cervical lymph nodes"], answer: "Pharyngeal tonsils" },
+        { q: "Which zone of the lymph node is thymus-dependent?", options: ["Outer cortex", "Paracortex", "Medullary cord", "Subcapsular sinus"], answer: "Paracortex" },
+        { q: "B-lymphocyte proliferation occurs in the:", options: ["Medullary sinus", "Germinal center", "Trabeculae", "PALS"], answer: "Germinal center" },
+        { q: "The main function of the Spleen's Red Pulp is:", options: ["T-cell maturation", "Filtering blood/removing old RBCs", "Producing lymph", "Storing bile"], answer: "Filtering blood/removing old RBCs" },
+        { q: "The Periarteriolar Lymphoid Sheath (PALS) contains:", options: ["B cells", "T cells", "Erythrocytes", "Platelets"], answer: "T cells" },
+        { q: "Reticular cells provide:", options: ["Antibodies", "Structural framework (stroma)", "Oxygen", "Phagocytosis"], answer: "Structural framework (stroma)" },
+        { q: "Lymph nodes are unique because they have:", options: ["Only efferent vessels", "No capsule", "Both afferent and efferent vessels", "Hassall's corpuscles"], answer: "Both afferent and efferent vessels" },
+        { q: "Palatine tonsils are lined by:", options: ["Simple columnar epithelium", "Stratified squamous non-keratinized", "Transitional epithelium", "Pseudostratified epithelium"], answer: "Stratified squamous non-keratinized" },
+        { q: "MALT stands for:", options: ["Marrow Associated Lymph Tissue", "Mucosa Associated Lymphoid Tissue", "Muscle Activated Lymph Tissue", "Mediastinal Area Lymph Tissue"], answer: "Mucosa Associated Lymphoid Tissue" },
+        { q: "T-lymphocytes mature in the:", options: ["Bone marrow", "Spleen", "Thymus", "Lymph node"], answer: "Thymus" },
+        { q: "Splenic sinusoids have walls that are:", options: ["Impermeable", "Continuous", "Discontinuous", "Thickly muscular"], answer: "Discontinuous" },
+        { q: "The Marginal Zone of the spleen is located between:", options: ["Capsule and Cortex", "Red and White pulp", "Medulla and Cortex", "Artery and Vein"], answer: "Red and White pulp" },
+        { q: "Typhoid fever involves inflammation of:", options: ["Spleen", "Thymus", "Peyer's patches", "Tonsils"], answer: "Peyer's patches" },
+        { q: "Which cell is the main APC in the skin?", options: ["Plasma cell", "Langerhans cell", "Neutrophil", "NK cell"], answer: "Langerhans cell" }
+    ]
+};
+
+let questions = [];
+let index = 0;
+let score = 0;
+let timeLeft = 0;
+let timerInterval;
+let answered = [];
+
+function initQuiz(set) {
+    questions = quizData[set];
+    index = 0;
+    score = 0;
+    answered = new Array(questions.length).fill(null);
+    timeLeft = questions.length * 90;
+    
+    document.getElementById("set-selector").style.display = "none";
+    document.getElementById("timer").style.display = "block";
+    document.getElementById("quiz-box").style.display = "block";
+    document.querySelector(".nav-btns").style.display = "flex";
+    
+    startTimer();
+    loadQuestion();
+}
+
+function startTimer() {
+    clearInterval(timerInterval);
+    timerInterval = setInterval(() => {
+        if (timeLeft <= 0) {
+            finishQuiz(true);
+        } else {
+            timeLeft--;
+            let m = Math.floor(timeLeft / 60);
+            let s = timeLeft % 60;
+            document.getElementById("timer").textContent = `Time Left: ${m < 10 ? '0' : ''}${m}:${s < 10 ? '0' : ''}${s}`;
+        }
+    }, 1000);
+}
+
+function loadQuestion() {
+    const q = questions[index];
+    document.getElementById("q-num").textContent = `Question ${index + 1} of ${questions.length}`;
+    document.getElementById("question-text").textContent = q.q;
+    const optBox = document.getElementById("options-box");
+    optBox.innerHTML = "";
+
+    q.options.forEach(opt => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.textContent = opt;
+        
+        if (answered[index] !== null) {
+            btn.disabled = true;
+            if (opt === q.answer) btn.classList.add("correct");
+            if (opt === answered[index] && opt !== q.answer) btn.classList.add("wrong");
+        } else {
+            btn.onclick = () => selectOption(opt);
+        }
+        optBox.appendChild(btn);
+    });
+
+    document.getElementById("prev").disabled = index === 0;
+    document.getElementById("next").disabled = answered[index] === null;
+    document.getElementById("next").style.display = (index === questions.length - 1) ? "none" : "block";
+    document.getElementById("finish").style.display = (index === questions.length - 1) ? "block" : "none";
+}
+
+function selectOption(opt) {
+    if (answered[index] !== null) return;
+    answered[index] = opt;
+    if (opt === questions[index].answer) score++;
+    loadQuestion();
+}
+
+document.getElementById("prev").onclick = () => { if (index > 0) { index--; loadQuestion(); } };
+document.getElementById("next").onclick = () => { if (index < questions.length - 1) { index++; loadQuestion(); } };
+document.getElementById("finish").onclick = () => finishQuiz(false);
+
+function finishQuiz(auto) {
+    clearInterval(timerInterval);
+    document.getElementById("quiz-box").style.display = "none";
+    document.querySelector(".nav-btns").style.display = "none";
+    document.getElementById("timer").style.display = "none";
+    
+    document.getElementById("results-box").style.display = "block";
+    document.getElementById("score").textContent = `Score: ${score} / ${questions.length}`;
+    
+    let used = (questions.length * 90 - timeLeft);
+    document.getElementById("time-used").textContent = `Time: ${Math.floor(used/60)}m ${used%60}s`;
+}
+</script>
+</body>
+</html>
